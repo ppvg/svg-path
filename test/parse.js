@@ -1,6 +1,12 @@
 var test = require('tape')
 var parse = require('../lib/parsePath')
 
+test('compact arc flags', function (t) {
+  t.same(parse('M0 0a5 6 0 0110 2 5 6 0 00-1 3'),
+    parse('M0 0a5 6 0 0 1 10 2 5 6 0 0 0 -1 3'))
+  t.end()
+})
+
 test('single commands', function (t) {
   t.same(
     parse('m100,100 h100, L200, 200 Z'),
